@@ -1,0 +1,384 @@
+.holdings-section {
+  background: #1a1f2e;
+  border-radius: 20px;
+  padding: 28px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.holdings-header {
+  margin-bottom: 20px;
+}
+
+.holdings-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.holdings-title {
+  font-family: "Syne", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0f2f8;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.holdings-subtitle {
+  font-size: 13px;
+  color: #6b7490;
+  margin: 6px 0 0;
+}
+
+.selection-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  letter-spacing: 0.04em;
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.holdings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "DM Sans", sans-serif;
+}
+
+.holdings-table thead tr {
+  background: #111623;
+}
+
+.holdings-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #4b5472;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.th-check { width: 44px; padding-left: 16px; }
+.th-asset { min-width: 180px; }
+.th-holdings { min-width: 140px; }
+.th-price { min-width: 120px; }
+.th-stcg { min-width: 140px; }
+.th-ltcg { min-width: 140px; }
+.th-amount { min-width: 120px; }
+
+.holding-row {
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.holding-row:last-child {
+  border-bottom: none;
+}
+
+.holding-row:hover {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.holding-row.row-selected {
+  background: rgba(99, 102, 241, 0.09);
+  border-bottom-color: rgba(99, 102, 241, 0.12);
+}
+
+.holding-row.row-selected:hover {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.holdings-table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+/* Checkbox */
+.checkbox-wrap {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox-wrap input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.custom-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.checkbox-wrap input:checked + .custom-check {
+  background: #6366f1;
+  border-color: #6366f1;
+}
+
+.checkbox-wrap input:checked + .custom-check::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(0, -1px);
+}
+
+.checkbox-wrap input:indeterminate + .custom-check {
+  background: #6366f1;
+  border-color: #6366f1;
+}
+
+.checkbox-wrap input:indeterminate + .custom-check::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 2px;
+  background: #fff;
+}
+
+/* Coin cell */
+.coin-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coin-logo-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #111623;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.coin-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.coin-symbol {
+  font-weight: 700;
+  font-size: 14px;
+  color: #e8eaf0;
+}
+
+.coin-name {
+  font-size: 11px;
+  color: #4b5472;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Holdings cell */
+.holdings-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.holdings-amount {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c8cde0;
+}
+
+.holdings-avg {
+  font-size: 11px;
+  color: #4b5472;
+}
+
+.price-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c8cde0;
+}
+
+/* Gain pills */
+.gain-cell-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gain-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.gain-pill.positive {
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.gain-pill.negative {
+  background: rgba(248, 113, 113, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.gain-pill.neutral {
+  background: rgba(255, 255, 255, 0.04);
+  color: #6b7490;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.balance-label {
+  font-size: 11px;
+  color: #4b5472;
+}
+
+/* Amount to sell */
+.amount-sell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.amount-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #818cf8;
+}
+
+.amount-coin {
+  font-size: 11px;
+  color: #6366f1;
+  opacity: 0.7;
+}
+
+.amount-empty {
+  color: #2e3347;
+  font-size: 16px;
+}
+
+/* View all */
+.view-all-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.view-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  color: #818cf8;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.view-all-btn:hover {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(99, 102, 241, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-arrow {
+  font-size: 14px;
+}
+
+/* Skeleton */
+.skeleton-tr td {
+  padding: 14px 16px;
+}
+
+.skeleton-td {
+  height: 16px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.table-error {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  color: #f87171;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .holdings-section {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .holdings-table th,
+  .holdings-table td {
+    padding: 10px 12px;
+  }
+
+  .coin-name {
+    max-width: 90px;
+  }
+
+  .th-price,
+  .th-ltcg {
+    display: none;
+  }
+
+  td:nth-child(4),
+  td:nth-child(6) {
+    display: none;
+  }
+}
